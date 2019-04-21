@@ -17,8 +17,8 @@
   <li><a href="#OPTIONS">OPTIONS</a></li>
   <li><a href="#EXAMPLES">EXAMPLES</a></li>
   <li><a href="#REQUIREMENTS">REQUIREMENTS</a></li>
+  <li><a href="#CAVEATS">CAVEATS</a></li>
   <li><a href="#SEE-ALSO">SEE ALSO</a></li>
-  <li><a href="#CAVEAT">CAVEAT</a></li>
   <li><a href="#AUTHOR">AUTHOR</a></li>
   <li><a href="#COPYRIGHT">COPYRIGHT</a></li>
   <li><a href="#LICENSE">LICENSE</a></li>
@@ -30,7 +30,7 @@
 
 <h1 id="SYNOPSIS">SYNOPSIS</h1>
 
-<pre><code>    perl bibmod.pl [bib_file ...] [-all] [-prf=file] [-verbose]
+<pre><code>    perl bibmod.pl [bib_file ...] [-all] [-prf=prf_file] [-verbose]
                    [-nofm] [-nopause]</code></pre>
 
 <h1 id="DESCRIPTION">DESCRIPTION</h1>
@@ -49,11 +49,11 @@
     -all (short form: -a)
         All .bib files in the current working directory will be modified.
 
-    -prf=file
+    -prf=prf_file
         A user preferences file for string modifications.
         String pairs contained in this file take precedence
         over the predefined modifier routines.
-        A sample file is available showing for the syntax.
+        Refer to the sample file &#39;sample.prf&#39; for the syntax.
 
     -verbose (short form: -verb)
         Display the new lines of a bib file before its modifications.
@@ -74,13 +74,13 @@
 
 <p>Perl 5</p>
 
+<h1 id="CAVEATS">CAVEATS</h1>
+
+<p>Please make sure that your .bib files are encoded in UTF-8; non-7-bit characters will be corrupted otherwise.</p>
+
 <h1 id="SEE-ALSO">SEE ALSO</h1>
 
 <p><a href="https://github.com/jangcom/bibmod">bibmod on GitHub</a></p>
-
-<h1 id="CAVEAT">CAVEAT</h1>
-
-<p>Please make sure that your .bib files are encoded in UTF-8; non-7-bit characters will be corrupted otherwise.</p>
 
 <h1 id="AUTHOR">AUTHOR</h1>
 
