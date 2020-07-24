@@ -28,12 +28,14 @@
 
 <h1 id="NAME">NAME</h1>
 
-<p>bibmod - Modify .bib files</p>
+<p>bibmod - Modify .bib fields for BibTeX/BibLaTeX</p>
 
 <h1 id="SYNOPSIS">SYNOPSIS</h1>
 
-<pre><code>    perl bibmod.pl [bib_file ...] [-all] [-prf=prf_file] [-verbose]
-                   [-nofm] [-nopause]</code></pre>
+<pre><code>    perl bibmod.pl [bib_file ...] [--all] [--prf=prf_file]
+                   [--out_flag=flag] [--verbose]
+                   [--turn_on=routine ...] [--turn_off=routine ...]
+                   [--nofm] [--nopause]</code></pre>
 
 <h1 id="DESCRIPTION">DESCRIPTION</h1>
 
@@ -48,29 +50,44 @@
 <pre><code>    bib_file ...
         .bib files to be modified.
 
-    -all (short form: -a)
+    --all (short form: -a)
         All .bib files in the current working directory will be modified.
 
-    -prf=prf_file
+    --prf=prf_file
         A user preferences file for string modifications.
         String pairs contained in this file take precedence
         over the predefined modifier routines.
         Refer to the sample file &#39;sample.prf&#39; for the syntax.
 
-    -verbose (short form: -verb)
+    --out_flag=flag (short form: --flag, default: empty)
+        A string to be appended to the names of modified .bib files.
+
+    --verbose (short form: -v)
         Display the new lines of a bib file before its modifications.
 
-    -nofm
+    --turn_on=routine ... (short form: -off)
+    --turn_off=routine ... (short form: -off)
+        The following modifier routines can be toggled on or off.
+            enclose_with_braces      (default: on)
+            subscript_molecules      (default: on)
+            superscript_isotopes     (default: on)
+            greeks_to_tex_cmds       (default: on)
+            accented_to_tex_syntaxes (default: on)
+            to_url_underscores       (default: off)
+            rm_periods_from_journal  (default: off)
+            to_tex_symbs             (default: on)
+
+    --nofm
         Do not show the front matter at the beginning of the program.
 
-    -nopause
+    --nopause
         Do not pause the shell at the end of the program.</code></pre>
 
 <h1 id="EXAMPLES">EXAMPLES</h1>
 
-<pre><code>    perl bibmod.pl molytech.bib -verbose
-    perl bibmod.pl molytech.bib murine.bib -prf=molytech.prf
-    perl bibmod.pl -all -nofm -nopause</code></pre>
+<pre><code>    perl bibmod.pl molytech.bib --v
+    perl bibmod.pl molytech.bib murine.bib --prf=molytech.prf
+    perl bibmod.pl --all --nofm --on=rm_periods_from_journal</code></pre>
 
 <h1 id="REQUIREMENTS">REQUIREMENTS</h1>
 
@@ -91,7 +108,7 @@
 
 <h1 id="COPYRIGHT">COPYRIGHT</h1>
 
-<p>Copyright (c) 2017-2019 Jaewoong Jang</p>
+<p>Copyright (c) 2017-2020 Jaewoong Jang</p>
 
 <h1 id="LICENSE">LICENSE</h1>
 
